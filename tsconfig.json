@@ -13,12 +13,13 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
+    "types": ["vitest/globals", "@testing-library/jest-dom"],
     "plugins": [
       {
         "name": "next"
       }
     ],
-    "typeRoots": ["next-auth"],
+    // "typeRoots": ["next-auth"],
     "paths": {
       "@/*": ["./src/*"]
     }

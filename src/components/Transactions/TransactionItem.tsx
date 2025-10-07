@@ -67,6 +67,7 @@ export function TransactionItem({
       <div className="flex items-center gap-2">
         <div className="text-right">
           <p
+            data-testid="transaction-amount"
             className={`text-sm font-semibold ${
               isIncome ? "text-green-400" : "text-red-400"
             }`}
