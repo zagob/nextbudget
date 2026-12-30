@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nextbudget
 
-## Getting Started
+Personal finance app to track income and expenses across several bank accounts, month by month. The interface is in Brazilian Portuguese.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Sign in with Google
+- Bank accounts with a balance that follows each transaction
+- Income and expense categories with custom colors and icons
+- Dashboard with the month's income, expenses and balance, plus all-time totals
+- Transactions grouped by day, or as pie and bar charts
+- Export a month to `.xlsx`, and import transactions from `.xls` or `.xlsx`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Built with
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **App:** Next.js 15 (App Router, Server Actions), React 19, TypeScript
+- **UI:** Tailwind CSS 4, Radix UI, Recharts
+- **Data and forms:** TanStack Query, Zustand, React Hook Form, Zod
+- **Back end:** NextAuth, Prisma, PostgreSQL
+- **Tests:** Vitest, Testing Library
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running locally
 
-## Learn More
+You need Node.js, Docker and a [Google OAuth client](https://console.cloud.google.com/apis/credentials) with the redirect URI `http://localhost:3000/api/auth/callback/google`.
 
-To learn more about Next.js, take a look at the following resources:
+1. Clone the project and install the dependencies:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   git clone https://github.com/zagob/nextbudget.git
+   cd nextbudget
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Create a `.env` file:
 
-## Deploy on Vercel
+   ```env
+   DATABASE_URL="postgresql://admin:admin@localhost:5432/nextbudget"
+   NEXTAUTH_URL="http://localhost:3000"
+   NEXTAUTH_SECRET="any-long-random-string"
+   NEXT_GOOGLE_CLIENT_ID=""
+   NEXT_GOOGLE_CLIENT_SECRET=""
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Start the database, create the tables and run the app:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   docker compose up -d
+   npx prisma@6 migrate deploy
+   npx prisma@6 generate
+   npm run dev
+   ```
+
+Open http://localhost:3000.
+
+## Import format
+
+The first sheet of the file needs these columns:
+
+| Column | Value |
+| --- | --- |
+| `date` | Text in `dd/MM/yyyy` format |
+| `type` | `INCOME` or `EXPENSE` |
+| `amount` | Integer, in cents |
+| `description` | Free text |
+| `category` | Name of an existing category |
+| `bank` | Bank code of an existing account, such as `NUBANK` or `ITAU` |
+
+A file exported by the app already follows this format.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds for production |
+| `npm test` | Runs the tests |
+| `npm run coverage` | Runs the tests with a coverage report |
