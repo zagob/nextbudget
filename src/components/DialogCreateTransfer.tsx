@@ -37,13 +37,20 @@ import useDateStoreFormatted from "@/hooks/useDateStoreFormatted";
 import { usePathname } from "next/navigation";
 import { createTransfer } from "@/actions/transfers/createTransfer.actions";
 
-const formSchema = z.object({
-  date: z.date("Date must be a valid date"),
-  sourceBankId: z.string(),
-  destinationBankId: z.string(),
-  description: z.string(),
-  amount: z.string(),
-});
+const formSchema = z
+  .object({
+    date: z.date("Date must be a valid date"),
+    sourceBankId: z.string().min(1, "Selecione a conta de origem"),
+    destinationBankId: z.string().min(1, "Selecione a conta de destino"),
+    description: z.string(),
+    amount: z
+      .string()
+      .refine((value) => transformToCents(value) > 0, "Informe um valor"),
+  })
+  .refine((data) => data.sourceBankId !== data.destinationBankId, {
+    message: "Escolha uma conta diferente da origem",
+    path: ["destinationBankId"],
+  });
 
 type FormData = z.infer<typeof formSchema>;
 
@@ -67,10 +74,14 @@ export function DialogCreateTransfer() {
   const { mutate, isPending } = useMutation({
     mutationFn: async (data: FormData) => {
       const amount = transformToCents(data.amount);
-      await createTransfer({
+      const result = await createTransfer({
         ...data,
         amount,
       });
+
+      if (!result.success) {
+        throw new Error(result.message);
+      }
     },
     onSuccess: () => {
       form.reset();
@@ -100,7 +111,7 @@ export function DialogCreateTransfer() {
       }
     },
     onError: () => {
-      toast.error("Erro ao criar transação, tente novamente");
+      toast.error("Erro ao criar transferência, tente novamente");
     },
   });
 

@@ -42,7 +42,7 @@ describe("TransactionItem", () => {
       date: new Date(),
       bank: "ITAU",
       amount: 231, // em centavos
-      type: "INCOME",
+      type: "EXPENSE",
       categoryId: "teste-mercado",
       category: { name: "Mercado", color: "#ef4444" },
     };
@@ -52,5 +52,6 @@ describe("TransactionItem", () => {
     expect(screen.getByText("Mercado")).toBeInTheDocument();
     const price = screen.getByTestId("transaction-amount");
     expect(price.className).toMatch(/text-red-400/);
+    expect(price).toHaveTextContent(EXPENSE_REGEX);
   });
 });

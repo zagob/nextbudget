@@ -6,6 +6,7 @@ Personal finance app to track income and expenses across several bank accounts, 
 
 - Sign in with Google
 - Bank accounts with a balance that follows each transaction
+- Transfers between accounts
 - Income and expense categories with custom colors and icons
 - Dashboard with the month's income, expenses and balance, plus all-time totals
 - Transactions grouped by day, or as pie and bar charts

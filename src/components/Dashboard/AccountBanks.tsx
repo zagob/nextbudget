@@ -12,6 +12,7 @@ import { useSession } from "next-auth/react";
 import { getBanks } from "@/actions/banks/getBanks.actions";
 import { AccountBank } from "./AccountBank";
 import { DialogCreateAccountBank } from "../DialogCreateAccountBank";
+import { DialogCreateTransfer } from "../DialogCreateTransfer";
 
 export const AccountBanks = () => {
   const { data: session, status } = useSession();
@@ -95,17 +96,18 @@ export const AccountBanks = () => {
   return (
     <Card className="bg-gradient-to-br from-neutral-800/50 to-neutral-900/50 border-neutral-700/50">
       <CardHeader className="pb-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-white">
             <CreditCard className="w-5 h-5" />
             Contas Bancárias
           </CardTitle>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="px-3 py-1 bg-neutral-800 rounded-md">
               <span className="text-sm text-neutral-300">
                 Total: {transformToCurrency(banks?.data?.totalAmount ?? 0)}
               </span>
             </div>
+            {(banks?.data?.totalBanks ?? 0) > 1 && <DialogCreateTransfer />}
             <DialogCreateAccountBank />
           </div>
         </div>

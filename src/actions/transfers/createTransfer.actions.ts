@@ -18,6 +18,10 @@ export async function createTransfer({
       throw new Error("Amount must be greater than 0");
     }
 
+    if (sourceBankId === destinationBankId) {
+      throw new Error("Source and destination accounts must be different");
+    }
+
     const fromAccountBank = await prisma.accountBanks.findUnique({
       where: {
         userId,

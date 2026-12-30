@@ -17,7 +17,7 @@ vi.mock("next/navigation", () => {
 
 vi.mock("next/image", () => ({
   __esModule: true,
-  default: (props: any) => {
+  default: (props: React.ComponentProps<"img">) => {
     // simples stub que renderiza <img>
     // eslint-disable-next-line @next/next/no-img-element
     return <img {...props} alt={props.alt || ""} />

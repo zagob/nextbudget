@@ -9,7 +9,10 @@ export function Icon({
 }) {
   const IconComponent = LucideIcons[
     iconName as keyof typeof LucideIcons
-  ] as React.ComponentType<{ className?: string }>;
+  ] as React.ComponentType<{
+    className?: string;
+    style?: React.CSSProperties;
+  }>;
 
   if (!IconComponent) {
     return null;
